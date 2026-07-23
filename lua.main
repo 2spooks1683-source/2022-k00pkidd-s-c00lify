@@ -1,0 +1,56 @@
+local DECAL_ID = 138094386201169 
+local SKY_ID = 138094386201169   
+
+local Lighting = game:GetService("Lighting")
+local sky = Lighting:FindFirstChild("Sky") or Instance.new("Sky", Lighting)
+
+sky.SkyboxBk = "rbxassetid://" .. SKY_ID
+sky.SkyboxDn = "rbxassetid://" .. SKY_ID
+sky.SkyboxFt = "rbxassetid://" .. SKY_ID
+sky.SkyboxLf = "rbxassetid://" .. SKY_ID
+sky.SkyboxRt = "rbxassetid://" .. SKY_ID
+sky.SkyboxUp = "rbxassetid://" .. SKY_ID
+
+local Workspace = game:GetService("Workspace")
+
+for _, obj in pairs(Workspace:GetDescendants()) do
+ if obj:IsA("BasePart") then
+  local faces = {"Front", "Back", "Bottom", "Top", "Left", "Right"}
+  for _, face in pairs(faces) do
+   local decal = Instance.new("Decal")
+   decal.Face = Enum.NormalId[face]
+   decal.Texture = "rbxassetid://" .. DECAL_ID
+   decal.Parent = obj
+  end
+ end
+end
+
+local musicIds = {
+	"rbxassetid://104570724610975",
+	"rbxassetid://91824290033214",
+   "rbxassetid://98626162521082",
+   "rbxassetid://114573847650036",
+   "rbxassetid://98527792396195",
+   "rbxassetid://138003843805735",
+   "rbxassetid://82631331316597",
+   "rbxassetid://99247640743717",
+   "rbxassetid://95261884054124",
+}
+
+local sound = Instance.new("Sound")
+sound.Volume = 10
+sound.PlaybackSpeed = 0.175
+sound.Parent = workspace
+
+while true do
+	for i, assetId in ipairs(musicIds) do
+		sound.SoundId = assetId
+		sound.TimePosition = 0
+		
+		sound:Play()
+		
+		task.wait(17)
+		
+		sound:Stop()
+	end
+end
